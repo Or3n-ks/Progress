@@ -48,10 +48,13 @@
     .axis path, .axis line { stroke: var(--border); }
     .axis-line { stroke: var(--border); }
     .axis, .axis-title, .value-label { fill: var(--foreground); font-size: 12px; }
+    #power-chart .axis, #power-chart .axis-title, #hero-chart .axis, #hero-chart .axis-title { font-size: 6px; }
     .grid-line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 3 4; opacity: .65; }
     .frame { fill: none; stroke: var(--border); }
     .series-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     .point { stroke: var(--surface); stroke-width: 2; }
+    #power-chart .series-line, #hero-chart .series-line { stroke-width: 1.25; }
+    #power-chart .point, #hero-chart .point { r: 2.5px; stroke-width: 1px; }
     .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 4px 0; }
     .legend button { appearance: none; border: 0; background: transparent; color: var(--foreground); padding: 2px 0; font: inherit; font-size: .78rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; opacity: .95; }
     .legend button[aria-pressed="false"] { color: var(--muted); opacity: .55; text-decoration: line-through; }
@@ -78,6 +81,11 @@
       .timeline { overflow-x: auto; }
       .timeline-track { min-width: 620px; }
     }
+    @media (max-width: 599px) {
+      #power-chart .axis, #power-chart .axis-title, #hero-chart .axis, #hero-chart .axis-title { font-size: 12px; }
+      #power-chart .series-line, #hero-chart .series-line { stroke-width: 2.5; }
+      #power-chart .point, #hero-chart .point { r: 5px; stroke-width: 2px; }
+    }
     @media (min-width: 600px) and (max-width: 760px) {
       .split-row { grid-column: span 6; }
     }
@@ -89,58 +97,58 @@
       <div>
         <h1>Kingshot progress</h1>
         <p class="subtitle">Verified snapshots from the progress journal · hover charts for exact values</p>
-        <p class="subtitle"><strong>Latest verified:</strong> November 21 check-in · power 154.27M · Conquest stage 388, rank 246 · VIP 8</p>
+        <p class="subtitle"><strong>Latest verified:</strong> November 28 check-in · power 161.37M · Conquest stage 388, rank 254 · VIP 8</p>
       </div>
-      <div class="date-stamp">Latest check-in<br><strong>November 21, 2026</strong></div>
+      <div class="date-stamp">Latest check-in<br><strong>November 28, 2026</strong></div>
     </header>
 
     <section class="grid">
       <article class="panel wide">
         <div class="panel-head"><h2>Total power</h2><span class="note">account total · millions</span></div>
         <div class="chart-wrap"><svg id="power-chart" role="img" aria-label="Total account power over time"></svg><div class="legend" id="power-legend"></div></div>
-        <div class="single-point">November 21: 154,266,803 · Governor ID 314457292 · [BIG]Or3n · kingdom #2006 · alliance BIG · raised-arms cartoon portrait · VIP 8 · kills 16,593,949.</div>
+        <div class="single-point">November 28: 161,369,294 · Governor ID 314457292 · [BIG]Or3n · kingdom #2006 · VIP 8 · kills 16,828,988.</div>
       </article>
 
       <article class="panel split-row">
         <div class="panel-head"><h2>Troop power &amp; growth</h2><span class="note">power + total roster · dual axis</span></div>
         <div class="chart-wrap"><svg id="troop-chart" role="img" aria-label="Troop power and total troop roster over time"></svg><div class="legend" id="troop-legend"></div></div>
-        <div class="single-point">November 21: 95,739,371 troop power · 1,168,600 total roster from displayed type counts · 0/214.8K injured. The rounded preview headline does not reconcile with the type-count sum.</div>
+        <div class="single-point">November 28: 101,138,028 troop power · 1,232,111 from displayed type counts · 0/214.8K injured. The count sum is consistent with the abbreviated 1.2M headline.</div>
       </article>
 
       <article class="panel split-row">
         <div class="panel-head"><h2>Power breakdown, troops excluded</h2><span class="note">non-troop power over time</span></div>
         <div class="chart-wrap"><svg id="other-power-chart" role="img" aria-label="Non-troop power over time"></svg><div class="legend" id="other-power-legend"></div></div>
-        <div class="single-point">November 21 breakdown: categories sum exactly to 154,266,803. Scale remains 0–25M with 5M intervals.</div>
+        <div class="single-point">November 28 breakdown: categories sum exactly to 161,369,294. Scale remains 0–25M with 5M intervals.</div>
       </article>
 
       <article class="panel wide">
         <div class="panel-head"><h2>Troop composition</h2><span class="note">roster counts by type</span></div>
         <div class="chart-wrap"><svg id="troop-composition-chart" role="img" aria-label="Total troop roster composition by type"></svg><div class="legend" id="troop-composition-legend"></div></div>
-        <div class="callout">November 21: Infantry 426,072 · Cavalry 327,495 · Archers 415,033 (total 1,168,600).</div>
+        <div class="callout">November 28: Infantry 447,607 · Cavalry 349,613 · Archers 434,891 (total 1,232,111).</div>
       </article>
 
       <article class="panel wide">
         <div class="panel-head"><h2>Mythic hero power</h2><span class="note">displayed power only</span></div>
         <div class="chart-wrap"><svg id="hero-chart" role="img" aria-label="Displayed power for mythic heroes"></svg><div class="legend" id="hero-legend"></div></div>
-        <div class="single-point">November 21 verified: Zoe 2,407,350 · Petra 2,332,940 · Marlin 2,201,205 · Jabel 1,180,920. Other owned Mythic heroes were not fully checked.</div>
+        <div class="single-point">November 28: 11 owned Mythic heroes verified, including six added from the follow-up roster check. Earlier unverified values are blank.</div>
       </article>
 
       <article class="panel">
         <div class="panel-head"><h2>Mystic Trial</h2><span class="note">verified stages and rank over time · dual axis</span></div>
         <div class="chart-wrap"><svg id="mystic-chart" role="img" aria-label="Mystic Trial stages and leaderboard position"></svg><div class="legend" id="mystic-legend"></div></div>
-        <div class="single-point">November 21 follow-up screenshot: 981 Total Stages, rank 148; capture time not shown. Kingdom ranks are not directly comparable after the transfer.</div>
+        <div class="single-point">November 28 follow-up screenshot: 982 Total Stages, rank 159; capture time not shown. Kingdom ranks are not directly comparable after the transfer.</div>
       </article>
 
       <article class="panel">
         <div class="panel-head"><h2>Combat account metrics</h2><span class="note">latest profile readings</span></div>
         <div class="chart-wrap"><svg id="combat-chart" role="img" aria-label="VIP and combat metrics over time"></svg><div class="legend" id="combat-legend"></div></div>
-        <div class="single-point">November 21: 1,861 victories, 691 battle losses, attacker 510/440, defense 1,351/251, win ratio 72.9%, 58 scouts, 16,593,949 kills, and 323,337 troop losses.</div>
+        <div class="single-point">November 28: 1,883 victories, 704 battle losses, attacker 529/452, defense 1,354/252, win ratio 72.8%, 64 scouts, 16,828,988 kills, and 323,415 troop losses.</div>
       </article>
 
       <div class="footnotes">
         <p>Source: <code>kingshot-progress-journal.md</code>. Blank points mean the journal did not verify that metric on that date.</p>
-        <p>November 21: event phase and timer not captured. Conquest leaderboard stage <strong>388</strong>, rank <strong>246</strong> in kingdom #2006 (selectable stage 389).</p>
-        <p>The Mystic Trial result came from a follow-up screenshot with no capture time shown. Three additional owned Mythic heroes appear in the follow-up roster screenshot, but their names and displayed powers remain unverified. Older kingdom #2018 leaderboard ranks are not directly comparable to #2006.</p>
+        <p>November 28: Kingdom of Power matchmaking, 02:31:54 remaining at observation; exact capture time not shown. Conquest stage 388, rank 254. Mystic Trial: 982 Total Stages, rank 159, from a follow-up screenshot without capture time.</p>
+        <p>November 28 hero roster was reconciled in a follow-up check; earlier unverified readings remain blank. Older kingdom #2018 ranks are not directly comparable to #2006.</p>
       </div>
     </section>
   </main>
@@ -150,9 +158,9 @@
     (() => {
       const root = document.getElementById('kingshot-dashboard');
       const tooltip = document.getElementById('tooltip');
-      const dates = ['2026-07-15', '2026-08-11', '2026-09-06', '2026-09-12', '2026-09-18', '2026-09-26', '2026-10-03', '2026-10-10', '2026-10-17', '2026-10-24', '2026-10-31', '2026-11-07', '2026-11-14', '2026-11-21'];
-      const labels = ['Jul 15', 'Aug 11', 'Sep 6', 'Sep 12', 'Sep 18', 'Sep 26', 'Oct 3', 'Oct 10', 'Oct 17', 'Oct 24', 'Oct 31', 'Nov 7', 'Nov 14', 'Nov 21'];
-      const colors = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)', 'var(--s7)'];
+      const dates = ['2026-07-15', '2026-08-11', '2026-09-06', '2026-09-12', '2026-09-18', '2026-09-26', '2026-10-03', '2026-10-10', '2026-10-17', '2026-10-24', '2026-10-31', '2026-11-07', '2026-11-14', '2026-11-21', '2026-11-28'];
+      const labels = ['Jul 15', 'Aug 11', 'Sep 6', 'Sep 12', 'Sep 18', 'Sep 26', 'Oct 3', 'Oct 10', 'Oct 17', 'Oct 24', 'Oct 31', 'Nov 7', 'Nov 14', 'Nov 21', 'Nov 28'];
+      const colors = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)', 'var(--s7)', '#e8d779', '#f49f72', '#b2e87d', '#e9a3d2'];
       const cssColor = (name) => getComputedStyle(document.documentElement).getPropertyValue(name.replace('var(', '').replace(')', '')).trim();
       const fmt = (value) => value == null ? '—' : Number(value).toLocaleString('en-US');
       const fmtM = (value) => value == null ? '—' : (value / 1e6).toFixed(2) + 'M';
@@ -250,7 +258,7 @@
       }
       function dualAxisLineChart(id, legendId, leftSeries, rightSeries, options = {}) {
         const svg = document.getElementById(id); const series = [...leftSeries, ...rightSeries.map((s) => ({ ...s, axis: 'right' }))]; const draw = () => {
-          const g = svgBase(svg, 900, options.height || 350, 140); const xPositions = xPositionsFor(g, dates.length, dateTimes.map((t) => new Date(t).toISOString().slice(0, 10)));
+          const g = svgBase(svg, 900, options.height || 350, 140); const xPositions = xPositionsFor(g, dates.length, dateTimes.map((t) => new Date(t).toISOString().slice(0, 10)), options.edgePadding || 0);
           const leftY = scale(options.left.domain[0], options.left.domain[1], g.y1, g.y0); const rightY = scale(options.right.domain[0], options.right.domain[1], g.y1, g.y0);
           addAxes(svg, g, xPositions, options.left.ticks, leftY, options.left.title, options.xTitle || 'Check-in date', labels, options.left.tickFormat, colors[(leftSeries[0].colorIndex ?? 0) % colors.length]);
           addRightAxis(svg, g, options.right.ticks, rightY, options.right.title, options.right.tickFormat, colors[(rightSeries[0].colorIndex ?? 0) % colors.length]);
@@ -266,40 +274,48 @@
       function stackedChart(id, legendId, series, options = {}) {
         const svg = document.getElementById(id); const draw = () => { const g = svgBase(svg, 1520, (options.height || 270) * 2, 24, 2); const preliminaryPositions = xPositionsFor(g, options.categories.length, options.timeValues); const gap = minimumGap(preliminaryPositions, (g.x1 - g.x0) / Math.max(1, options.categories.length)); const groupW = gap * .64; const xPositions = xPositionsFor(g, options.categories.length, options.timeValues, options.timeValues ? groupW / 2 : 0); const visibleTotals = spacedLabelIndices(xPositions, 76); const totals = options.categories.map((_, i) => series.reduce((sum, s) => sum + (s.values[i] || 0), 0)); const [d0, d1] = padded(totals, 0); const y = scale(d0, d1, g.y1, g.y0); addAxes(svg, g, xPositions, options.yTicks || [0, d1 / 2, d1].map((v) => Math.round(v)), y, options.yTitle || 'Total', options.xTitle || 'Snapshot', options.categories, options.tickFormat || ((v) => String(v))); options.categories.forEach((cat, i) => { let cumulative = 0; series.forEach((s, si) => { if (s.visible === false || !s.values[i]) return; const value = s.values[i]; const top = y(cumulative + value); const bottom = y(cumulative); const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); rect.setAttribute('x', xPositions[i] - groupW / 2); rect.setAttribute('y', top); rect.setAttribute('width', groupW); rect.setAttribute('height', bottom - top); rect.setAttribute('fill', colors[si % colors.length]); rect.addEventListener('pointerenter', (e) => showTooltip(e, cat, [[s.name, fmt(value)], ['Total troops', fmt(totals[i]) ] ])); rect.addEventListener('pointerleave', hideTooltip); svg.appendChild(rect); cumulative += value; }); if (totals[i] && visibleTotals.has(i)) text(svg, xPositions[i], y(totals[i]) - 16, fmt(totals[i]), 'value-label').setAttribute('text-anchor', 'middle'); else if (!totals[i]) { const missing = text(svg, xPositions[i], g.y1 - 20, options.missingLabel || 'Not recorded', 'value-label'); missing.setAttribute('text-anchor', 'middle'); missing.setAttribute('fill', 'var(--warning)'); } }); }; legend(legendId, series, draw); draw(); window.addEventListener('resize', draw); }
 
-      const power = [{ name: 'Total power', values: [38625799, 55909493, 72458325, 86348066, 93779038, 98704759, 103074472, 117119770, 125936989, 132650122, 138060761, 144195843, 149082103, 154266803] }];
-      lineChart('power-chart', 'power-legend', power, { yTitle: 'Total power (M)', format: fmtM, tickFormat: fmtM, domain: [0, 160000000], ticks: [0, 40000000, 80000000, 120000000, 160000000] });
+      const power = [{ name: 'Total power', values: [38625799, 55909493, 72458325, 86348066, 93779038, 98704759, 103074472, 117119770, 125936989, 132650122, 138060761, 144195843, 149082103, 154266803, 161369294] }];
+      lineChart('power-chart', 'power-legend', power, { yTitle: 'Total power (M)', format: fmtM, tickFormat: fmtM, domain: [0, 200000000], ticks: [0, 50000000, 100000000, 150000000, 200000000] });
 
       const breakdown = [
-        { name: 'Troops', colorIndex: 0, values: [13542086, 24047674, 31949599, 42717906, 47996213, 51340952, 54379259, 64841533, 72317305, 77935112, 82769881, 88762303, 91620739, 95739371] }, { name: 'Heroes', colorIndex: 1, values: [10887568, 14222891, 16706570, 17725937, 17914448, 18512102, 18594928, 19110507, 19362844, 19650104, 19869260, 19869260, 20032324, 20152032] },
-        { name: 'Governor gear', colorIndex: 2, values: [6522400, 8610800, 9448800, 9550800, 10494000, 10902000, 10902000, 11463360, 11726080, 11930080, 11930080, 11930080, 11930080, 11930080] }, { name: 'Buildings', colorIndex: 3, values: [2944986, 3574466, 4101254, 4534983, 4849195, 5080923, 5195823, 5629193, 5778433, 5907009, 6025253, 6099933, 6163133, 6289533] },
-        { name: 'Tech', colorIndex: 4, values: [2652677, 3028942, 3128662, 3263282, 3272382, 3272382, 3312582, 3408777, 3499127, 3610977, 3693927, 3751827, 3751827, 3751827] }, { name: 'Pets', colorIndex: 5, values: [2076120, 2424720, 4751640, 5531040, 5691000, 5923440, 6054480, 6376800, 6632400, 6714240, 6714240, 6714240, 8003040, 8003040] },
-        { name: 'Masters', colorIndex: 6, values: [null, null, 2371800, 3022600, 3561800, 3672960, 4635400, 6289600, 6620800, 6902600, 7058120, 7068200, 7580960, 8400920] }
+        { name: 'Troops', colorIndex: 0, values: [13542086, 24047674, 31949599, 42717906, 47996213, 51340952, 54379259, 64841533, 72317305, 77935112, 82769881, 88762303, 91620739, 95739371, 101138028] }, { name: 'Heroes', colorIndex: 1, values: [10887568, 14222891, 16706570, 17725937, 17914448, 18512102, 18594928, 19110507, 19362844, 19650104, 19869260, 19869260, 20032324, 20152032, 21445062] },
+        { name: 'Governor gear', colorIndex: 2, values: [6522400, 8610800, 9448800, 9550800, 10494000, 10902000, 10902000, 11463360, 11726080, 11930080, 11930080, 11930080, 11930080, 11930080, 11930080] }, { name: 'Buildings', colorIndex: 3, values: [2944986, 3574466, 4101254, 4534983, 4849195, 5080923, 5195823, 5629193, 5778433, 5907009, 6025253, 6099933, 6163133, 6289533, 6429837] },
+        { name: 'Tech', colorIndex: 4, values: [2652677, 3028942, 3128662, 3263282, 3272382, 3272382, 3312582, 3408777, 3499127, 3610977, 3693927, 3751827, 3751827, 3751827, 3751827] }, { name: 'Pets', colorIndex: 5, values: [2076120, 2424720, 4751640, 5531040, 5691000, 5923440, 6054480, 6376800, 6632400, 6714240, 6714240, 6714240, 8003040, 8003040, 8003040] },
+        { name: 'Masters', colorIndex: 6, values: [null, null, 2371800, 3022600, 3561800, 3672960, 4635400, 6289600, 6620800, 6902600, 7058120, 7068200, 7580960, 8400920, 8671420] }
       ];
       const snapshotOptions = { yTitle: 'Power', format: fmtM, tickFormat: fmtM, domain: [0, 25000000], ticks: [0, 5000000, 10000000, 15000000, 20000000, 25000000], height: 350 };
       lineChart('other-power-chart', 'other-power-legend', breakdown.slice(1), snapshotOptions);
-      const troopTotals = [{ name: 'Total troop roster', values: [333200, 491323, 612897, 647264, 676003, 723112, 766371, 869538, 968705, 1025523, 1056866, 1100404, 1147140, 1168600] }];
+      const troopTotals = [{ name: 'Total troop roster', values: [333200, 491323, 612897, 647264, 676003, 723112, 766371, 869538, 968705, 1025523, 1056866, 1100404, 1147140, 1168600, 1232111] }];
       troopTotals[0].colorIndex = 1;
-      dualAxisLineChart('troop-chart', 'troop-legend', breakdown.slice(0, 1), troopTotals, { left: { title: 'Power', format: fmtM, tickFormat: fmtM, domain: [0, 100000000], ticks: [0, 10000000, 20000000, 30000000, 40000000, 50000000, 60000000, 70000000, 80000000, 90000000, 100000000] }, right: { title: 'Total troops', format: fmt, tickFormat: fmt, domain: [0, 1400000], ticks: [0, 200000, 400000, 600000, 800000, 1000000, 1200000, 1400000] }, height: 350 });
+      dualAxisLineChart('troop-chart', 'troop-legend', breakdown.slice(0, 1), troopTotals, { left: { title: 'Power', format: fmtM, tickFormat: fmtM, domain: [0, 120000000], ticks: [0, 20000000, 40000000, 60000000, 80000000, 100000000, 120000000] }, right: { title: 'Total troops', format: fmt, tickFormat: fmt, domain: [0, 1400000], ticks: [0, 200000, 400000, 600000, 800000, 1000000, 1200000, 1400000] }, height: 350 });
 
       const troopComposition = [
-        { name: 'Infantry', values: [113010, 165979, 209995, 222125, 231240, 247654, 262868, 327220, 365522, 387173, 389693, 403628, 418118, 426072] }, { name: 'Cavalry', values: [101670, 149603, 185266, 196388, 206002, 221356, 234285, 248671, 260855, 276787, 291910, 305950, 321768, 327495] }, { name: 'Archers', values: [118598, 175741, 217636, 228751, 238761, 254102, 269218, 293647, 342328, 361563, 375263, 390826, 407254, 415033] }
+        { name: 'Infantry', values: [113010, 165979, 209995, 222125, 231240, 247654, 262868, 327220, 365522, 387173, 389693, 403628, 418118, 426072, 447607] }, { name: 'Cavalry', values: [101670, 149603, 185266, 196388, 206002, 221356, 234285, 248671, 260855, 276787, 291910, 305950, 321768, 327495, 349613] }, { name: 'Archers', values: [118598, 175741, 217636, 228751, 238761, 254102, 269218, 293647, 342328, 361563, 375263, 390826, 407254, 415033, 434891] }
       ];
       stackedChart('troop-composition-chart', 'troop-composition-legend', troopComposition, { categories: labels, timeValues: dates, yTitle: 'Total troops', xTitle: 'Snapshot', yTicks: [0, 300000, 600000, 900000, 1200000], tickFormat: (v) => v === 0 ? '0' : v === 1200000 ? '1.2M' : `${v / 1000}k` });
 
       const hero = [
-        { name: 'Petra', values: [null, null, .70026, 1.70464, 1.31187, 1.935215, 1.935215, 2.160965, 2.224827, null, 2.33294, 2.33294, 2.33294, 2.33294] },
-        { name: 'Zoe', values: [.9507, null, 1.8746, 1.928027, 1.932752, 1.947152, 1.982065, 2.208959, 2.238307, null, 2.242629, 2.242629, 2.292322, 2.40735] },
-        { name: 'Marlin', values: [null, null, null, 1.7972, 1.80602, 1.91082, 1.940995, 1.949152, 2.020607, null, 2.138642, 2.138642, 2.196525, 2.201205] },
-        { name: 'Jabel', values: [1.21265, null, 1.660577, 1.12972, 1.86713, 1.33884, 1.13592, 1.15092, 1.16592, null, 1.16592, 1.16592, 1.18092, 1.18092] },
-        { name: 'Hilde', values: [null, null, null, null, null, null, null, null, null, null, null, null, .64836, null] }
+        { name: 'Petra', values: [null, null, .70026, 1.70464, 1.31187, 1.935215, 1.935215, 2.160965, 2.224827, null, 2.33294, 2.33294, 2.33294, 2.33294, 2.36378] },
+        { name: 'Zoe', values: [.9507, null, 1.8746, 1.928027, 1.932752, 1.947152, 1.982065, 2.208959, 2.238307, null, 2.242629, 2.242629, 2.292322, 2.40735, 2.531145] },
+        { name: 'Marlin', values: [null, null, null, 1.7972, 1.80602, 1.91082, 1.940995, 1.949152, 2.020607, null, 2.138642, 2.138642, 2.196525, 2.201205, 2.201205] },
+        { name: 'Jabel', values: [1.21265, null, 1.660577, 1.12972, 1.86713, 1.33884, 1.13592, 1.15092, 1.16592, null, 1.16592, 1.16592, 1.18092, 1.18092, 1.18092] },
+        { name: 'Hilde', values: [null, null, null, null, null, null, null, null, null, null, null, null, .64836, null, 0.64836] },
+        { name: 'Jaeger', values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.590850] },
+        { name: 'Saul', values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.558460] },
+        { name: 'Rosa', values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.409385] },
+        { name: 'Margot', values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.403010] },
+        { name: 'Helga', values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.341840] },
+        { name: 'Alcar', values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.326000] }
       ];
-      lineChart('hero-chart', 'hero-legend', hero, { yTitle: 'Displayed power (M)', domain: [0, 2.5], ticks: [0, .5, 1, 1.5, 2, 2.5], format: (v) => v.toFixed(2) + 'M' });
+      lineChart('hero-chart', 'hero-legend', hero, { yTitle: 'Displayed power (M)', domain: [0, 3], ticks: [0, .5, 1, 1.5, 2, 2.5, 3], format: (v) => v.toFixed(2) + 'M' });
 
-      const mystic = [{ name: 'Total Stages / score', values: [null, null, 801, 815, 848, 896, 905, 912, 934, 950, 955, 959, 975, 981] }, { name: 'Leaderboard position', values: [null, null, 103, 109, 93, 80, 85, 95, 95, 95, 101, 107, 139, 148] }];
+      const mystic = [{ name: 'Total Stages / score', values: [null, null, 801, 815, 848, 896, 905, 912, 934, 950, 955, 959, 975, 981, 982] }, { name: 'Leaderboard position', values: [null, null, 103, 109, 93, 80, 85, 95, 95, 95, 101, 107, 139, 148, 159] }];
       mystic[1].colorIndex = 1;
-      dualAxisLineChart('mystic-chart', 'mystic-legend', [mystic[0]], [mystic[1]], { left: { title: 'Total stages', format: fmt, tickFormat: fmt, domain: [0, 1000], ticks: [0, 400, 800, 1000] }, right: { title: 'Leaderboard position', format: fmt, tickFormat: fmt, domain: [0, 160], ticks: [0, 40, 80, 120, 160] }, height: 270 });
+      const mysticStageMax = Math.max(1200, Math.ceil(Math.max(...mystic[0].values.filter(v => v != null)) * 1.1 / 200) * 200);
+      const mysticRankMax = Math.max(200, Math.ceil(Math.max(...mystic[1].values.filter(v => v != null)) * 1.1 / 40) * 40);
+      dualAxisLineChart('mystic-chart', 'mystic-legend', [mystic[0]], [mystic[1]], { left: { title: 'Total stages', format: fmt, tickFormat: fmt, domain: [0, mysticStageMax], ticks: [0, mysticStageMax / 3, mysticStageMax * 2 / 3, mysticStageMax].map(Math.round) }, right: { title: 'Leaderboard position', format: fmt, tickFormat: fmt, domain: [0, mysticRankMax], ticks: [0, 1, 2, 3, 4].map(i => Math.round(mysticRankMax * i / 4)) }, height: 270, edgePadding: 12 });
 
-      const combat = [{ name: 'VIP', values: [6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8] }, { name: 'Kill count (M)', values: [4.931002, 6.654043, 7.9, 9.7, 9.806438, 10.759084, 10.853519, 11.779135, 11.849097, 13.715447, 15.16154, 15.775856, 15.843763, 16.593949] }, { name: 'Victories / 100', values: [3.27, 5.55, 7.65, null, 10.33, 11.19, 11.29, 12.95, 12.97, 15.93, 16.56, 17.53, 17.60, 18.61] }, { name: 'Battle losses / 100', values: [2.51, 3.53, null, null, null, 5.15, 5.36, 5.65, 5.69, 6.22, 6.39, 6.60, 6.62, 6.91] }, { name: 'Troop losses / 100k', values: [null, null, null, null, null, 2.94691, 2.94691, 2.94691, 2.94691, 3.11691, 3.23337, 3.23337, 3.23337, 3.23337] }];
+      const combat = [{ name: 'VIP', values: [6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8] }, { name: 'Kill count (M)', values: [4.931002, 6.654043, 7.9, 9.7, 9.806438, 10.759084, 10.853519, 11.779135, 11.849097, 13.715447, 15.16154, 15.775856, 15.843763, 16.593949, 16.828988] }, { name: 'Victories / 100', values: [3.27, 5.55, 7.65, null, 10.33, 11.19, 11.29, 12.95, 12.97, 15.93, 16.56, 17.53, 17.60, 18.61, 18.83] }, { name: 'Battle losses / 100', values: [2.51, 3.53, null, null, null, 5.15, 5.36, 5.65, 5.69, 6.22, 6.39, 6.60, 6.62, 6.91, 7.04] }, { name: 'Troop losses / 100k', values: [null, null, null, null, null, 2.94691, 2.94691, 2.94691, 2.94691, 3.11691, 3.23337, 3.23337, 3.23337, 3.23337, 3.23415] }];
       const combatMax = Math.ceil(Math.max(...combat.flatMap((series) => series.values.filter((value) => value != null))) * 1.1 / 2) * 2;
       const combatTicks = Array.from({ length: combatMax / 2 + 1 }, (_, i) => i * 2);
       lineChart('combat-chart', 'combat-legend', combat, { yTitle: 'Normalized metric', domain: [0, combatMax], ticks: combatTicks, format: (v) => v < 10 ? v.toFixed(v < 10 && v % 1 ? 2 : 0) : fmt(v) });
